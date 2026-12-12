@@ -477,7 +477,7 @@ async function get_my_app (filename = null, category = '') {
 }
 
 var cssURL =
-  'https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.5.0/github-markdown-light.min.css'
+  new URL('../css/github-markdown-light.min.css', import.meta.url).href
 loadCSS(cssURL)
 
 injectCSS(`::-webkit-scrollbar {
