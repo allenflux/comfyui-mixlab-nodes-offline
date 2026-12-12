@@ -49,29 +49,32 @@
 	__webpack_require__(216);
 	// @ts-ignore
 	var global = window;
-	function loadScript(url, cb) {
+	function loadScript(url, cb, errorCb) {
 	    var script = document.createElement('script');
 	    cb = cb || (function () { });
 	    script.onload = cb;
 	    script.onerror = function () {
-	        console.log('Failed to load script: ' + url);
+	        errorCb('缺少 p5.js 离线文件。请将所选版本放到以下路径或将 data-p5-version 设置为 1.10.0。' + url);
 	    };
 	    script.setAttribute('src', url);
 	    document.body.appendChild(script);
 	}
-	function loadScripts(urls, cb) {
+	function loadScripts(urls, cb, errorCb) {
 	    cb = cb || (function () { });
 	    var i = 0;
 	    var loadNextScript = function () {
 	        if (i === urls.length) {
 	            return cb();
 	        }
-	        loadScript(urls[i++], loadNextScript);
+	        loadScript(urls[i++], loadNextScript, errorCb);
 	    };
 	    loadNextScript();
 	}
 	function p5url(version) {
-	    return "//cdnjs.cloudflare.com/ajax/libs/p5.js/" + version + "/p5.js";
+	    if (!/^\d+\.\d+\.\d+(?:-[\w.]+)?$/.test(version)) {
+            throw new Error('p5.js 版本无效，请在 data-p5-version 填写 1.10.0 等版本号。');
+        }
+        return new URL('./p5-versions/' + version + '/p5.js', window.location.href).href;
 	}
 	function LoopChecker(sketch, funcName, maxRunTime) {
 	    var self = {
@@ -132,7 +135,14 @@
 	        catch (e) { }
 	        errorCb(message, line);
 	    });
-	    loadScripts([p5url(p5version)], function () {
+	    var localScript;
+	    try {
+	        localScript = p5url(p5version);
+	    } catch (error) {
+	        errorCb(error.message);
+	        return;
+	    }
+	    loadScripts([localScript], function () {
 	        document.body.appendChild(sketchScript);
 	        if (document.readyState === 'complete') {
 	            try {
@@ -142,7 +152,7 @@
 	                console.error('Failed to initialize p5:', e);
 	            }
 	        }
-	    });
+	    }, errorCb);
 	}
 	global.startSketch = startSketch;
 

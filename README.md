@@ -10,3 +10,10 @@ Offline-ready, memory-guarded repackaging of [comfyui-mixlab-nodes](https://gith
 - **CPU-only & headless safety**: Guarded `2` `torch.cuda.empty_cache()` call(s) and `0` top-level `PromptServer.instance` reference(s).
 - **Local static assets**: web/javascript/ui_mixlab.js, webApp/custom.html, webApp/her.html, webApp/index.html, webApp/p5_export/p5-widget/p5-widget.html; stripped `0` remote `<img>` tag(s) from node descriptions.
 - **Built-in offline fallbacks**: none required.
+
+## 前端离线资源
+
+p5.js 预览内置版本为 `1.10.0`。使用其它版本时，把相应的 `p5.js` 放到
+`webApp/p5_export/p5-widget/p5-versions/<版本>/p5.js`，并通过页面的
+`data-p5-version` 属性选择版本。内置库按 LGPL-2.1 分发，可替换同路径的 JavaScript。
+Three.js Draco、KTX2 和 Lottie 查看器依赖也可直接从包中加载。

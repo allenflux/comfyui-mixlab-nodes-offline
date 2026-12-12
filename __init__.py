@@ -25,6 +25,7 @@ import folder_paths
 import logging
 import base64,io,re
 import random
+from pathlib import Path
 from PIL import Image
 from comfy.cli_args import args
 python = sys.executable
@@ -685,27 +686,12 @@ async def mixlab_app_handler(request):
 # web app模式独立
 @routes.get('/mixlab/app/{filename:.*}')
 async def static_file_handler(request):
-    filename = request.match_info['filename']
-    file_path = os.path.join(current_path, "webApp", filename)
-    print(file_path)
-
-    if os.path.exists(file_path) and os.path.isfile(file_path):
-        if filename.endswith('.js'):
-            content_type = 'application/javascript'
-        elif filename.endswith('.css'):
-            content_type = 'text/css'
-        elif filename.endswith('.html'):
-            content_type = 'text/html'
-        elif filename.endswith('.svg'):
-            content_type = 'image/svg+xml'
-        else:
-            content_type = 'application/octet-stream'
-
-        with open(file_path, 'r', encoding='utf-8', errors='ignore') as f:
-            file_data = f.read()
-            return web.Response(text=file_data, content_type=content_type)
-    else:
+    app_root = (Path(current_path) / "webApp").resolve()
+    file_path = (app_root / request.match_info['filename']).resolve()
+    if not file_path.is_relative_to(app_root) or not file_path.is_file():
         return web.Response(text="File not found", status=404)
+    headers = {"Content-Type": "application/wasm"} if file_path.suffix == ".wasm" else None
+    return web.FileResponse(file_path, headers=headers)
 
 
 @routes.post('/mixlab/workflow')

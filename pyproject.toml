@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-mixlab-nodes-offline"
 description = "Offline-ready, memory-guarded repackaging of comfyui-mixlab-nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "0.46.1"
+version = "0.46.2"
 license = { file = "LICENSE" }
 dependencies = []
 
