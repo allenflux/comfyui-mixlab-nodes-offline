@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Package Name | `comfyui-mixlab-nodes-offline` |
-| Version | `0.46.2` |
+| Version | `0.46.4` |
 | PublisherId | `thirdparty` |
 | Upstream Source | `https://github.com/shadowcz007/comfyui-mixlab-nodes` (`unknown`) |
 | Python Files Modified | `23` / `87` |
@@ -48,6 +48,5 @@ locally. Each row records the SHA-256 of the original downloaded artifact.
 
 ## 本轮复核（2026-12-12）
 
-- Hugging Face 本地模型缺失时提示配置路径、文件、缓存与修复步骤，保留原异常类型。
-- 内置 p5.js、Draco、Basis/KTX2 解码器与 Lottie 资源，随附对应许可证。
-- ZIP 候选版本为 `0.46.2`。此候选包尚缺目标镜像生成的节点清单。完整工作流、GPU 和 OOM 验收等待实测。
+- 内置 p5.js、Draco、Basis/KTX2 和 Lottie，并清除启动时自动安装依赖。媒体、HTTPS 和可选远程节点在执行时报告缺少的依赖。
+- ZIP 候选版本为 `0.46.4`。此候选包尚缺目标镜像生成的节点清单。完整工作流、GPU 和 OOM 验收等待实测。

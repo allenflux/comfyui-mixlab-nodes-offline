@@ -1,7 +1,7 @@
 
 import os
 import folder_paths
-import torchaudio
+from ._dependencies import require_module
 
 class AnyType(str):
   """A special class that is always equal in not equal comparisons. Credit to pythongosssss"""
@@ -186,6 +186,7 @@ class AudioPlayNode:
             is_tensor=True
 
         if is_tensor and (not 'audio_path' in audio):
+            torchaudio = require_module("torchaudio", "torchaudio", "Audio Play")
             filename_prefix=""
             # 保存
             filename_prefix += self.prefix_append

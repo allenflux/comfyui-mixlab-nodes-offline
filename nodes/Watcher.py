@@ -1,5 +1,4 @@
-from watchdog.observers import Observer
-from watchdog.events import FileSystemEventHandler
+from ._dependencies import require_module
 
 import time
 import json
@@ -49,13 +48,14 @@ class FolderWatcher:
             save_to_json(config_json,config)
 
         self.observer = None
-        self.event_handler = self._create_event_handler()
+        self.event_handler = None
         self.status = "Not started"
         self.event_type='-'
         
     def _create_event_handler(self):
+        events = require_module("watchdog.events", "watchdog", "目录监听")
 
-        class EventHandler(FileSystemEventHandler):
+        class EventHandler(events.FileSystemEventHandler):
             def on_any_event(self, event):
                 
                 if event.is_directory:
@@ -89,7 +89,9 @@ class FolderWatcher:
             self.event_type='-'
 
     def start(self):
-        self.observer = Observer()
+        observers = require_module("watchdog.observers", "watchdog", "目录监听")
+        self.event_handler = self._create_event_handler()
+        self.observer = observers.Observer()
         self.observer.schedule(self.event_handler, self.folder_path, recursive=True)
         self.observer.start()
         self.status = "Listening"

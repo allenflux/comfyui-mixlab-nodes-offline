@@ -12,11 +12,11 @@ def _load_offline_mem_helper():
         _sp.loader.exec_module(_m)
     return _m
 _om = _load_offline_mem_helper()
-import os,sys
+import os
+from ._dependencies import require_module
 import folder_paths
 
 from PIL import Image
-import importlib.util
 
 import comfy.utils
 import numpy as np
@@ -25,57 +25,12 @@ import torch
 import random
 
 
-# from clip_interrogator import Config, Interrogator
-
-
-global _available
-_available=False
-
-def is_installed(package):
-    try:
-        spec = importlib.util.find_spec(package)
-    except ModuleNotFoundError:
-        return False
-    return spec is not None
-
-
-try:
-    if is_installed('clip_interrogator')==False:
-        import subprocess
-
-        # 安装
-        print('#pip install clip-interrogator==0.6.0')
-
-        result = _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'install', 'clip-interrogator==0.6.0'], capture_output=True, text=True)
-
-        #检查命令执行结果
-        if result.returncode == 0:
-            print("#install success")
-            from clip_interrogator import Config, Interrogator
-            _available=True
-        else:
-            print("#install error")
-        
-    else:
-        from clip_interrogator import Config, Interrogator
-        _available=True
-
-except:
-    _available=False
-
-try:
-    from transformers import AutoProcessor, BlipForConditionalGeneration
-except:
-    _available=False
-    print('pls check  transformers.__version__>=4.36.0:: AutoProcessor, BlipForConditionalGeneration')
-
-
-
 def load_caption_model(model_path,config,t='blip-base'):
+    transformers = require_module("transformers", "transformers", "Clip Interrogator 的 BLIP 加载")
     dtype=torch.float16 if config.device == 'cuda' else torch.float32
-    caption_model = _om.guarded_hf_call(BlipForConditionalGeneration.from_pretrained, model_path, torch_dtype=dtype)
+    caption_model = _om.guarded_hf_call(transformers.BlipForConditionalGeneration.from_pretrained, model_path, torch_dtype=dtype)
     
-    caption_processor = _om.guarded_hf_call(AutoProcessor.from_pretrained, model_path)
+    caption_processor = _om.guarded_hf_call(transformers.AutoProcessor.from_pretrained, model_path)
 
     caption_model.eval()
     if not config.caption_offload:
@@ -192,8 +147,7 @@ def image_to_prompt(ci,image, mode):
 
 class ClipInterrogator:
 
-    global _available
-    available=_available
+    available = True
     
     @classmethod
     def INPUT_TYPES(s):
@@ -233,7 +187,8 @@ class ClipInterrogator:
         pbar = comfy.utils.ProgressBar(len(image)*(2 if analysis=='on' else 1))
         
         if ci==None:
-            config=Config(
+            clip_interrogator = require_module("clip_interrogator", "clip-interrogator==0.6.0", "Clip Interrogator")
+            config=clip_interrogator.Config(
                 clip_model_name="ViT-L-14/openai",
                 device="cuda" if torch.cuda.is_available() else "cpu",
                 download_cache=True,
@@ -247,7 +202,7 @@ class ClipInterrogator:
             config.caption_model= caption_model
             config.caption_processor= caption_processor
 
-            ci = Interrogator(config)
+            ci = clip_interrogator.Interrogator(config)
         # else:
         #     simple_lama.model.to("cuda" if torch.cuda.is_available() else "cpu")
 

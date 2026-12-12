@@ -12,20 +12,18 @@ def _load_offline_mem_helper():
         _sp.loader.exec_module(_m)
     return _m
 _om = _load_offline_mem_helper()
-import os,sys
+import os
+from ._dependencies import require_module
 import folder_paths
 
 from PIL import Image
-import importlib.util
 
 import comfy.utils
 import numpy as np
 import torch
 
-from huggingface_hub import hf_hub_download
 import torch.nn as nn
 import torch.nn.functional as F
-from torchvision.transforms.functional import normalize
 # BRIA-RMBG-1.4 / briarmbg.py
 class REBNCONV(nn.Module):
     def __init__(self,in_ch=3,out_ch=3,dirate=1,stride=1):
@@ -488,11 +486,7 @@ def get_U2NET_model_path():
         return os.path.join(folder_paths.models_dir, "rembg")
     
 
-U2NET_HOME=get_U2NET_model_path()
-os.environ["U2NET_HOME"] = U2NET_HOME
-
-global _available
-_available=False
+U2NET_HOME = os.environ.get("U2NET_HOME") or get_U2NET_model_path()
 
 
 def get_rembg_models(path):
@@ -509,48 +503,17 @@ def get_rembg_models(path):
             if not filename.startswith('.'):
                 name, ext = os.path.splitext(os.path.basename(filename))
                 filenames.append(name)
-    return filenames
-
-
-def is_installed(package):
-    try:
-        spec = importlib.util.find_spec(package)
-    except ModuleNotFoundError:
-        return False
-    return spec is not None
-
-
-try:
-    if is_installed('rembg')==False:
-        import subprocess
-
-        # 安装
-        print('#pip install rembg[gpu]')
-
-        result = _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'install', 'rembg[gpu]'], capture_output=True, text=True)
-
-        #检查命令执行结果
-        if result.returncode == 0:
-            print("#install success")
-            from rembg import new_session, remove
-            _available=True
-        else:
-            print("#install error")
-        
-    else:
-        from rembg import new_session, remove
-        _available=True
-
-except:
-    _available=False
+    return filenames or ["briarmbg"]
 
 
 def run_briarmbg(images=[]):
+    from torchvision.transforms.functional import normalize
     mroot=U2NET_HOME
     m=os.path.join(mroot,'briarmbg.pth')
     if os.path.exists(m)==False:
         # 下载
-        m1=_om.guarded_hf_call(hf_hub_download, "briaai/RMBG-1.4",
+        hub = require_module("huggingface_hub", "huggingface-hub", "BRIA 模型加载")
+        m1=_om.guarded_hf_call(hub.hf_hub_download, "briaai/RMBG-1.4",
                        local_dir=mroot,
                        filename='model.pth',
                        local_dir_use_symlinks=False,
@@ -612,7 +575,9 @@ def run_briarmbg(images=[]):
 def run_rembg(model_name= "unet",images=[],callback=None):
     # model_name = "unet" # "isnet-general-use"
     # print('#run_rembg',model_name)
-    rembg_session = new_session(model_name)
+    rembg = require_module("rembg", "rembg", "Remove Background")
+    os.environ.setdefault("U2NET_HOME", U2NET_HOME)
+    rembg_session = rembg.new_session(model_name)
     masks=[]
     rgba_images=[]
     rgb_images=[]
@@ -620,7 +585,7 @@ def run_rembg(model_name= "unet",images=[],callback=None):
     pbar=callback 
     for img in images:
         # use the post_process_mask argument to post process the mask to get better results.
-        mask = remove(img, session=rembg_session,only_mask=True,post_process_mask=True)
+        mask = rembg.remove(img, session=rembg_session,only_mask=True,post_process_mask=True)
         # mask=mask.convert('L')
         # masks.append(mask)
         if model_name=="u2net_cloth_seg":
@@ -674,8 +639,7 @@ def pil2tensor(image):
 
 class RembgNode_:
 
-    global _available
-    available=_available
+    available = True
     
     @classmethod
     def INPUT_TYPES(s):

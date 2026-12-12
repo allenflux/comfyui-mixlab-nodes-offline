@@ -20,7 +20,7 @@ import os,sys
 import folder_paths
 
 # from PIL import Image
-import importlib.util
+from ._dependencies import require_module
 
 import comfy.utils
 # import numpy as np
@@ -28,9 +28,6 @@ import torch
 import random
 from lark import Lark, Transformer, v_args
 
-
-global _available
-_available=True
 
 def get_text_generator_path():
     try:
@@ -51,41 +48,9 @@ if not os.path.exists(zh_en_model_path):
     zh_en_model_path='Helsinki-NLP/opus-mt-zh-en'
 
 
-def is_installed(package):
-    try:
-        spec = importlib.util.find_spec(package)
-    except ModuleNotFoundError:
-        return False
-    return spec is not None
-
-
-try:
-    if is_installed('sentencepiece')==False:
-        import subprocess
-
-        # 安装
-        print('#pip install sentencepiece')
-
-        result = _om.skip_runtime_pip([sys.executable, '-s', '-m', 'pip', 'install', 'sentencepiece'], capture_output=True, text=True)
-
-        #检查命令执行结果
-        if result.returncode == 0 and is_installed('sentencepiece'):
-            print("#install success")
-            _available=True
-        else:
-            print("#install error")
-            _available=False
-        
-    else:
-        _available=True
-
-except:
-    _available=False
-
-
-
 def translate(text):
     global text_pipe,zh_en_model,zh_en_tokenizer
+    require_module("sentencepiece", "sentencepiece", "Chinese Prompt")
     
     if zh_en_model==None:
         zh_en_model = _om.guarded_hf_call(AutoModelForSeq2SeqLM.from_pretrained, zh_en_model_path).eval()
@@ -283,8 +248,7 @@ class ChinesePromptTranslate(Transformer):
         
 class ChinesePrompt:
 
-    global _available
-    available=_available
+    available = True
     
     @classmethod
     def INPUT_TYPES(s):
@@ -317,6 +281,7 @@ class ChinesePrompt:
     zh_en_tokenizer=None 
 
     def run(self,text,seed,generation):
+        require_module("sentencepiece", "sentencepiece", "Chinese Prompt")
         
 
         seed=seed[0]
@@ -389,8 +354,7 @@ class ChinesePrompt:
 
 class PromptGenerate:
 
-    global _available
-    available=_available
+    available = True
     
     @classmethod
     def INPUT_TYPES(s):

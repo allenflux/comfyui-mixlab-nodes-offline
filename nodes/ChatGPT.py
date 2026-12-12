@@ -1,21 +1,17 @@
-import openai 
-from swarm import Swarm, Agent
+from ._dependencies import require_module
 
 import time
 import urllib.error
 import re,json,os,string,random
 import folder_paths
 import hashlib
-import codecs,sys
-import importlib.util
-import subprocess
+import codecs
 import requests
 from PIL import Image
 from io import BytesIO
 import torch
 import numpy as np
 
-python = sys.executable
 
 # Convert PIL to Tensor
 def pil2tensor(image):
@@ -45,44 +41,6 @@ def extract_json_strings(text):
     return json_strings[0] if len(json_strings)>0 else "{}"
 
 
-def is_installed(package, package_overwrite=None,auto_install=True):
-    is_has=False
-    try:
-        spec = importlib.util.find_spec(package)
-        is_has=spec is not None
-    except ModuleNotFoundError:
-        pass
-
-    package = package_overwrite or package
-
-    if spec is None:
-        if auto_install==True:
-            print(f"Installing {package}...")
-            # 清华源 -i https://pypi.tuna.tsinghua.edu.cn/simple
-            command = f'"{python}" -m pip install {package}'
-    
-            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True, env=os.environ)
-
-            is_has=True
-
-            if result.returncode != 0:
-                print(f"Couldn't install\nCommand: {command}\nError code: {result.returncode}")
-                is_has=False
-    else:
-        print(package+'## OK')
-
-    return is_has
-  
-
-
-# def is_installed(package):
-#     try:
-#         spec = importlib.util.find_spec(package)
-#     except ModuleNotFoundError:
-#         return False
-#     return spec is not None
-
-
 def get_unique_hash(string):
     hash_object = hashlib.sha1(string.encode())
     unique_hash = hash_object.hexdigest()
@@ -109,6 +67,7 @@ def is_azure_url(url):
         return False
 
 def azure_client(key,url):
+    openai = require_module("openai", "openai", "Azure OpenAI")
     client = openai.AzureOpenAI(
         api_key=key,
     # https://learn.microsoft.com/en-us/azure/ai-services/openai/reference#rest-api-versioning
@@ -119,6 +78,7 @@ def azure_client(key,url):
     return client
 
 def openai_client(key,url):
+    openai = require_module("openai", "openai", "ChatGPT")
     client = openai.OpenAI(
         api_key=key,
         base_url=url
@@ -126,16 +86,8 @@ def openai_client(key,url):
     return client
 
 def ZhipuAI_client(key):
-    try:
-        if is_installed('zhipuai')==True:
-            from zhipuai import ZhipuAI
-    except:
-        print("#install zhipuai error")
-
-    client = ZhipuAI(
-        api_key=key, # 填写您的 APIKey
-    ) 
-    return client
+    zhipuai = require_module("zhipuai", "zhipuai", "智谱 GLM")
+    return zhipuai.ZhipuAI(api_key=key)
 
 
 # 优先使用phi
@@ -212,11 +164,8 @@ def get_llama_path():
 #         return llm
 
 
-if is_installed('json_repair'):
-    from json_repair import repair_json
-
-
 def chat(client, model_name,messages,max_tokens=4096,temperature=0.6 ):
+        openai = require_module("openai", "openai", "ChatGPT")
         print('#chat',model_name,messages)
         try_count = 0
         while True:
@@ -401,7 +350,6 @@ class ChatGPTNode:
             self.system_content=system_content
             # self.session_history=[]
             # self.session_history.append({"role": "system", "content": system_content})
-        print("api_key,api_url",api_key,api_url)
         # 
         if is_azure_url(api_url):
             client=azure_client(api_key,api_url)
@@ -806,6 +754,7 @@ class JsonRepair:
     CATEGORY = "♾️Mixlab/GPT"
 
     def run(self, json_string,key="",json_string2=None):
+        repair_json = require_module("json_repair", "json-repair", "Json Repair").repair_json
 
         if not isinstance(json_string, str):
             json_string=json.dumps(json_string)
@@ -917,7 +866,6 @@ class SimulateDevDesignDiscussions:
         if api_key==None:
             api_key="lm_studio"
 
-        print("api_key,api_url",api_key,api_url)
         # 
         if is_azure_url(api_url):
             client=azure_client(api_key,api_url)
@@ -932,7 +880,9 @@ class SimulateDevDesignDiscussions:
   
         
         # 以下为多智能体框架
-        client = Swarm(client=client)
+        swarm = require_module("swarm", "swarm", "Simulate Dev Design Discussions（OpenAI Swarm）")
+        Agent = swarm.Agent
+        client = swarm.Swarm(client=client)
 
         # 定义两个代理：软件系统架构师和设计师
         software_architect_agent = Agent(

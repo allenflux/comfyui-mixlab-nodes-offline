@@ -14,8 +14,6 @@ def _load_offline_mem_helper():
 _om = _load_offline_mem_helper()
 #
 import os
-import subprocess
-import importlib.util
 import sys,json
 import execution
 import uuid
@@ -28,7 +26,6 @@ import random
 from pathlib import Path
 from PIL import Image
 from comfy.cli_args import args
-python = sys.executable
 
 #修复 sys.stdout.isatty()  object has no attribute 'isatty'
 try:
@@ -56,72 +53,10 @@ from server import PromptServer
 try:
     import aiohttp
     from aiohttp import web
-except ImportError:
-    print("Module 'aiohttp' not installed. Please install it via:")
-    print("pip install aiohttp")
-    print("or")
-    print("pip install -r requirements.txt")
-    sys.exit()
-
-
-def is_installed(package, package_overwrite=None,auto_install=True):
-    is_has=False
-    try:
-        spec = importlib.util.find_spec(package)
-        is_has=spec is not None
-    except ModuleNotFoundError:
-        pass
-
-    package = package_overwrite or package
-
-    if spec is None:
-        if auto_install==True:
-            print(f"Installing {package}...")
-            # 清华源 -i https://pypi.tuna.tsinghua.edu.cn/simple
-            command = f'"{python}" -m pip install {package}'
-
-            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True, env=os.environ)
-
-            is_has=True
-
-            if result.returncode != 0:
-                print(f"Couldn't install\nCommand: {command}\nError code: {result.returncode}")
-                is_has=False
-    else:
-        print(package+'## OK')
-
-    return is_has
-
-try:
-    import OpenSSL
-except ImportError:
-    print("Module 'pyOpenSSL' not installed. Please install it via:")
-    print("pip install pyOpenSSL")
-    print("or")
-    print("pip install -r requirements.txt")
-    is_installed('pyOpenSSL')
-    sys.exit()
-
-try:
-    import watchdog
-except ImportError:
-    print("Module 'watchdog' not installed. Please install it via:")
-    print("pip install watchdog")
-    print("or")
-    print("pip install -r requirements.txt")
-    is_installed('watchdog')
-    sys.exit()
-
-
-def install_openai():
-    # Helper function to install the OpenAI module if not already installed
-    try:
-        importlib.import_module('openai')
-    except ImportError:
-        import pip
-        _om.skip_runtime_pip(['install', 'openai'])
-
-install_openai()
+except ImportError as exc:
+    raise ImportError(
+        "Mixlab 缺少 aiohttp，请在 ComfyUI 的 Python 环境安装 aiohttp 离线 wheel 后重启。"
+    ) from exc
 
 
 current_path = os.path.abspath(os.path.dirname(__file__))
@@ -155,7 +90,13 @@ def calculate_md5(string):
 
 
 def create_key(key_p,crt_p):
-    import OpenSSL
+    try:
+        import OpenSSL
+    except ImportError as exc:
+        raise RuntimeError(
+            "Mixlab 无法创建自签名 HTTPS 证书。请在 ComfyUI 的 Python 环境中安装 pyOpenSSL 离线 wheel，"
+            "或通过 --tls-keyfile 和 --tls-certfile 提供现有证书。"
+        ) from exc
     # 生成自签名证书
     # 生成私钥
     private_key = OpenSSL.crypto.PKey()
@@ -503,39 +444,30 @@ async def new_start(self, address, port, verbose=True, call_on_start=None):
         # site = web.TCPSite(runner, address, port)
         # await site.start()
 
-        ssl_context = None
+        import ssl
+
         scheme = "http"
+        https_port = None
         try:
-            # 跟着本体修改
+            ssl_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             if args.tls_keyfile and args.tls_certfile:
-                scheme = "https"
-                ssl_context = ssl.SSLContext(protocol=ssl.PROTOCOL_TLS_SERVER, verify_mode=ssl.CERT_NONE)
-                ssl_context.load_cert_chain(certfile=args.tls_certfile,
-                                    keyfile=args.tls_keyfile)
+                ssl_context.load_cert_chain(certfile=args.tls_certfile, keyfile=args.tls_keyfile)
             else:
-                # 如果没传，则自动创建
-                import ssl
                 crt, key = create_for_https()
-                ssl_context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
                 ssl_context.load_cert_chain(crt, key)
-        except:
-            import ssl
-            crt, key = create_for_https()
-            ssl_context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
-            ssl_context.load_cert_chain(crt, key)
-
-
-        success = False
-        for i in range(11):  # 尝试最多11次
-            if await check_port_available(address, http_port + 1 + i):
-                https_port = http_port + 1 + i
-                site2 = web.TCPSite(runner, address, https_port, ssl_context=ssl_context)
-                await site2.start()
-                success = True
-                break
-
-        if not success:
-            raise RuntimeError(f"Ports {http_port + 1} to {http_port + 10} are all in use.")
+        except (OSError, RuntimeError, ValueError) as exc:
+            logging.warning("Mixlab HTTPS 未启用，HTTP 仍可访问。%s", exc)
+        else:
+            for candidate_port in range(http_port + 1, http_port + 12):
+                if await check_port_available(address, candidate_port):
+                    site2 = web.TCPSite(runner, address, candidate_port, ssl_context=ssl_context)
+                    await site2.start()
+                    https_port = candidate_port
+                    if args.tls_keyfile and args.tls_certfile:
+                        scheme = "https"
+                    break
+            if https_port is None:
+                logging.warning("Mixlab 找不到可用于 HTTPS 的端口，HTTP 仍可访问。")
 
         if address == '':
             address = '127.0.0.1'
@@ -561,7 +493,8 @@ async def new_start(self, address, port, verbose=True, call_on_start=None):
 
             # print("\033[93mStarting server\n")
             logging.info("\033[93mTo see the GUI go to: http://{}:{} or http://{}:{}".format(ip_address, http_port,address,http_port))
-            logging.info("\033[93mTo see the GUI go to: https://{}:{} or https://{}:{}\033[0m".format(ip_address, https_port,address,https_port))
+            if https_port is not None:
+                logging.info("\033[93mTo see the GUI go to: https://{}:{} or https://{}:{}\033[0m".format(ip_address, https_port,address,https_port))
 
             _URL_="http://{}:{}".format(address,http_port)
             # print("\033[93mTo see the GUI go to: http://{}:{}".format(address, http_port))
@@ -1306,13 +1239,9 @@ except Exception as e:
     logging.info('edit_mask.available False')
 
 try:
-    is_has=is_installed('simple_lama_inpainting',None,False)
-    if is_has:
-        from .nodes.Lama import LaMaInpainting
-        logging.info('LaMaInpainting.available {}'.format(LaMaInpainting.available))
-        if LaMaInpainting.available:
-            NODE_CLASS_MAPPINGS['LaMaInpainting']=LaMaInpainting
-            NODE_DISPLAY_NAME_MAPPINGS['LaMaInpainting']="LaMaInpainting ♾️Mixlab"
+    from .nodes.Lama import LaMaInpainting
+    NODE_CLASS_MAPPINGS['LaMaInpainting'] = LaMaInpainting
+    NODE_DISPLAY_NAME_MAPPINGS['LaMaInpainting'] = "LaMaInpainting ♾️Mixlab"
 except Exception as e:
     logging.info('LaMaInpainting.available False')
 

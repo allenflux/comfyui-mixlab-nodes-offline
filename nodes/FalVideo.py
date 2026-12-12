@@ -15,54 +15,15 @@ _om = _load_offline_mem_helper()
 # 修改自 https://github.com/gokayfem/ComfyUI-fal-API/blob/main/nodes/video_node.py
 # image-to-video all in one
 
-import os,sys
+import os
+from ._dependencies import require_module
 import torch
 from PIL import Image
 import tempfile
 import numpy as np
 import requests
 import cv2
-import subprocess
-import importlib.util
-python = sys.executable
-
-def is_installed(package, package_overwrite=None,auto_install=True):
-    is_has=False
-    try:
-        spec = importlib.util.find_spec(package)
-        is_has=spec is not None
-    except ModuleNotFoundError:
-        pass
-
-    package = package_overwrite or package
-
-    if spec is None:
-        if auto_install==True:
-            print(f"Installing {package}...")
-            # 清华源 -i https://pypi.tuna.tsinghua.edu.cn/simple
-            command = f'"{python}" -m pip install {package}'
-    
-            result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE, shell=True, env=os.environ)
-
-            is_has=True
-
-            if result.returncode != 0:
-                print(f"Couldn't install\nCommand: {command}\nError code: {result.returncode}")
-                is_has=False
-    else:
-        print(package+'## OK')
-
-    return is_has
-
-
-try:
-    if is_installed('fal_client','fal-client')==True:
-        from fal_client import submit, upload_file
-except:
-    print("#install fal-client error")
-
-
-def upload_image(image):
+def upload_image(image, fal_client):
     try:
         # Convert the image tensor to a numpy array
         if isinstance(image, torch.Tensor):
@@ -91,7 +52,7 @@ def upload_image(image):
             temp_file_path = temp_file.name
 
         # Upload the temporary file
-        image_url = upload_file(temp_file_path)
+        image_url = fal_client.upload_file(temp_file_path)
         return image_url
     except Exception as e:
         print(f"Error uploading image: {str(e)}")
@@ -129,20 +90,23 @@ class VideoGenKlingNode:
             "aspect_ratio": aspect_ratio,
         }
 
+        if not fal_key or not fal_key.strip():
+            raise ValueError("fal 视频生成缺少节点参数 fal_key。请填入 fal API 密钥。")
+        fal_client = require_module("fal_client", "fal-client", "fal 视频生成")
         os.environ["FAL_KEY"] = fal_key
 
         api_url="fal-ai/kling-video/v1/"+mode
 
         try:
             if image is not None:
-                image_url = upload_image(image)
+                image_url = upload_image(image, fal_client)
                 if image_url:
                     arguments["image_url"] = image_url
-                    handler = submit(api_url+"/image-to-video", arguments=arguments)
+                    handler = fal_client.submit(api_url+"/image-to-video", arguments=arguments)
                 else:
                     return ("Error: Unable to upload image.",)
             else:
-                handler = submit(api_url+"/text-to-video", arguments=arguments)
+                handler = fal_client.submit(api_url+"/text-to-video", arguments=arguments)
 
             result = handler.get()
             video_url = result["video"]["url"]
@@ -170,9 +134,12 @@ class VideoGenRunwayGen3Node:
     CATEGORY = "♾️Mixlab/Video"
 
     def generate_video(self, prompt, image, duration,aspect_ratio,fal_key):
+        if not fal_key or not fal_key.strip():
+            raise ValueError("fal 视频生成缺少节点参数 fal_key。请填入 fal API 密钥。")
+        fal_client = require_module("fal_client", "fal-client", "fal 视频生成")
         os.environ["FAL_KEY"] = fal_key
         try:
-            image_url = upload_image(image)
+            image_url = upload_image(image, fal_client)
             if not image_url:
                 return ("Error: Unable to upload image.",)
 
@@ -183,7 +150,7 @@ class VideoGenRunwayGen3Node:
                 "ratio":aspect_ratio
             }
 
-            handler = submit("fal-ai/runway-gen3/turbo/image-to-video", arguments=arguments)
+            handler = fal_client.submit("fal-ai/runway-gen3/turbo/image-to-video", arguments=arguments)
             result = handler.get()
             video_url = result["video"]["url"]
             return (video_url,)
@@ -212,6 +179,9 @@ class VideoGenLumaDreamMachineNode:
 
     def generate_video(self, prompt, aspect_ratio,fal_key, image=None, loop=True):
 
+        if not fal_key or not fal_key.strip():
+            raise ValueError("fal 视频生成缺少节点参数 fal_key。请填入 fal API 密钥。")
+        fal_client = require_module("fal_client", "fal-client", "fal 视频生成")
         os.environ["FAL_KEY"] = fal_key
 
         arguments = {
@@ -222,7 +192,7 @@ class VideoGenLumaDreamMachineNode:
 
         try:
             if image is not None:
-                image_url = upload_image(image)
+                image_url = upload_image(image, fal_client)
                 if not image_url:
                     return ("Error: Unable to upload image.",)
                 arguments["image_url"] = image_url
@@ -230,7 +200,7 @@ class VideoGenLumaDreamMachineNode:
             else:
                 endpoint = "fal-ai/luma-dream-machine"
 
-            handler = submit(endpoint, arguments=arguments)
+            handler = fal_client.submit(endpoint, arguments=arguments)
             result = handler.get()
             video_url = result["video"]["url"]
             return (video_url,)
