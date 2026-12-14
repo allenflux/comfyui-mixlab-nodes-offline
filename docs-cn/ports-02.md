@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)　·　[下一页](ports-03.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `SamplerNames_`　·　菜单 `♾️Mixlab/Experiment`
 
-```mermaid
-flowchart LR
-    N["CreateSampler_names   Mixlab"]
-    A["sampler_names · STRING"] -->|必填| N
-    N -->|输出| Z["sampler_names · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CreateSampler_names ♾️Mixlab · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `Seed_`　·　菜单 `♾️Mixlab/Experiment`
 
-```mermaid
-flowchart LR
-    N["CreateSeedNode   Mixlab"]
-    A["seed · INT"] -->|必填| N
-    N -->|输出| Z["seed · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CreateSeedNode ♾️Mixlab · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `LoraNames_`　·　菜单 `♾️Mixlab/Experiment`
 
-```mermaid
-flowchart LR
-    N["LoraName   Mixlab"]
-    A["lora_names · STRING"] -->|必填| N
-    N -->|输出| Z["lora_names · *<br/>prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LoraName ♾️Mixlab · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -87,17 +63,7 @@ flowchart LR
 
 工作流标识 `ChatGPTOpenAI`　·　菜单 `♾️Mixlab/GPT`
 
-```mermaid
-flowchart LR
-    N["ChatGPT   Local LLM   Mixlab"]
-    A["prompt · STRING<br/>system_content · STRING<br/>model · COMBO<br/>seed · INT<br/>另有 2 项"] -->|必填| N
-    B["api_key · STRING<br/>custom_model_name · STRING<br/>custom_api_url · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>messages · STRING<br/>session_history · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ChatGPT & Local LLM ♾️Mixlab · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -120,17 +86,7 @@ flowchart LR
 
 工作流标识 `JsonRepair`　·　菜单 `♾️Mixlab/GPT`
 
-```mermaid
-flowchart LR
-    N["Json Repair"]
-    A["json_string · STRING<br/>key · STRING"] -->|必填| N
-    B["json_string2 · STRING"] -->|可选| N
-    N -->|输出| Z["json_string · STRING<br/>value · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Json Repair · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +102,7 @@ flowchart LR
 
 工作流标识 `SiliconflowLLM`　·　菜单 `♾️Mixlab/GPT`
 
-```mermaid
-flowchart LR
-    N["LLM Siliconflow   Mixlab"]
-    A["api_key · STRING<br/>prompt · STRING<br/>system_content · STRING<br/>model · COMBO<br/>另有 3 项"] -->|必填| N
-    B["custom_model_name · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING<br/>messages · STRING<br/>session_history · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LLM Siliconflow ♾️Mixlab · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,17 +124,7 @@ flowchart LR
 
 工作流标识 `SimulateDevDesignDiscussions`　·　菜单 `♾️Mixlab/GPT`
 
-```mermaid
-flowchart LR
-    N["SimulateDevDesignDiscussions   Mixlab Podcast"]
-    A["subject · STRING<br/>model · COMBO<br/>api_url · COMBO"] -->|必填| N
-    B["api_key · STRING<br/>custom_model_name · STRING<br/>custom_api_url · STRING"] -->|可选| N
-    N -->|输出| Z["text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SimulateDevDesignDiscussions ♾️Mixlab Podcast · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -206,15 +142,7 @@ flowchart LR
 
 工作流标识 `EnhanceImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Enhance Image   Mixlab"]
-    A["image · IMAGE<br/>contrast · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Enhance Image ♾️Mixlab · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -228,17 +156,7 @@ flowchart LR
 
 工作流标识 `GetImageSize_`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Get Image Size   Mixlab"]
-    A["image · IMAGE"] -->|必填| N
-    B["min_width · INT"] -->|可选| N
-    N -->|输出| Z["width · INT<br/>height · INT<br/>min_width · INT<br/>min_height · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Get Image Size ♾️Mixlab · 接线图](art/node-019.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -255,15 +173,7 @@ flowchart LR
 
 工作流标识 `GradientImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["GradientImage   Mixlab"]
-    A["width · INT<br/>height · INT<br/>start_color_hex · STRING<br/>end_color_hex · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![GradientImage ♾️Mixlab · 接线图](art/node-020.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

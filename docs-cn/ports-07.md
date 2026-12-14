@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-06.md)　·　[下一页](ports-08.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `SmoothMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Smooth Mask   Mixlab"]
-    A["mask · MASK<br/>smoothness · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Smooth Mask ♾️Mixlab · 接线图](art/node-061.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `SplitLongMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Splitting a long image into sections"]
-    A["long_mask · MASK<br/>count · INT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Splitting a long image into sections · 接线图](art/node-062.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -65,15 +49,7 @@ flowchart LR
 
 工作流标识 `ComparingTwoFrames_`　·　菜单 `♾️Mixlab/Output`
 
-```mermaid
-flowchart LR
-    N["Comparing Two Frames   Mixlab"]
-    A["before_image · IMAGE<br/>after_image · IMAGE"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Comparing Two Frames ♾️Mixlab · 接线图](art/node-063.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -88,17 +64,7 @@ flowchart LR
 
 工作流标识 `CreateJsonNode`　·　菜单 `♾️Mixlab/Output`
 
-```mermaid
-flowchart LR
-    N["Create Json"]
-    A["key · STRING<br/>value · *<br/>save · BOOLEAN"] -->|必填| N
-    B["json_str · STRING"] -->|可选| N
-    N -->|输出| Z["json_str · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Json · 接线图](art/node-064.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +82,7 @@ flowchart LR
 
 工作流标识 `PromptImage`　·　菜单 `♾️Mixlab/Output`
 
-```mermaid
-flowchart LR
-    N["Output Prompt and Image   Mixlab"]
-    A["prompts · STRING<br/>images · IMAGE<br/>save_to_image · COMBO"] -->|必填| N
-    N -->|输出| Z["json_str · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Output Prompt and Image ♾️Mixlab · 接线图](art/node-065.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,15 +99,7 @@ flowchart LR
 
 工作流标识 `SaveImageAndMetadata_`　·　菜单 `♾️Mixlab/Output`
 
-```mermaid
-flowchart LR
-    N["Save Image Output   Mixlab"]
-    A["images · IMAGE<br/>filename_prefix · STRING<br/>metadata · COMBO"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Image Output ♾️Mixlab · 接线图](art/node-066.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -165,15 +115,7 @@ flowchart LR
 
 工作流标识 `SaveImageToLocal`　·　菜单 `♾️Mixlab/Output`
 
-```mermaid
-flowchart LR
-    N["Save Image To Local   Mixlab"]
-    A["images · IMAGE<br/>file_path · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Save Image To Local ♾️Mixlab · 接线图](art/node-067.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +130,7 @@ flowchart LR
 
 工作流标识 `ClipInterrogator`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["Clip Interrogator   Mixlab"]
-    A["image · IMAGE<br/>prompt_mode · COMBO<br/>image_analysis · COMBO"] -->|必填| N
-    N -->|输出| Z["prompt · STRING<br/>random_samples · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Clip Interrogator ♾️Mixlab · 接线图](art/node-068.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -214,15 +148,7 @@ flowchart LR
 
 工作流标识 `EmbeddingPrompt`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["Embedding Prompt   Mixlab"]
-    A["embedding · COMBO<br/>weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Embedding Prompt ♾️Mixlab · 接线图](art/node-069.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -236,17 +162,7 @@ flowchart LR
 
 工作流标识 `GLIGENTextBoxApply_Advanced`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["GLIGEN TextBox Apply   Mixlab"]
-    A["conditioning · CONDITIONING<br/>clip · CLIP<br/>gligen_textbox_model · GLIGEN<br/>grids · _GRID<br/>另有 4 项"] -->|必填| N
-    B["seed · *"] -->|可选| N
-    N -->|输出| Z["CONDITIONING<br/>label · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![GLIGEN TextBox Apply ♾️Mixlab · 接线图](art/node-070.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

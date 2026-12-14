@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-05.md)　·　[下一页](ports-07.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `ShowLayer`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Show Layer   Mixlab"]
-    A["edit · EDIT<br/>x · INT<br/>y · INT<br/>width · INT<br/>另有 3 项"] -->|必填| N
-    B["layers · LAYER"] -->|可选| N
-    N --> Z["无数据输出端口"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Show Layer ♾️Mixlab · 接线图](art/node-051.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -50,15 +40,7 @@ flowchart LR
 
 工作流标识 `SplitImage`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Split Image   Mixlab"]
-    A["image · IMAGE<br/>num · INT<br/>seed · INT"] -->|必填| N
-    N -->|输出| Z["grids · _GRID<br/>grid · _GRID<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split Image ♾️Mixlab · 接线图](art/node-052.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,15 +57,7 @@ flowchart LR
 
 工作流标识 `AreaToMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Area To Mask   Mixlab"]
-    A["RGBA"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Area To Mask ♾️Mixlab · 接线图](art/node-053.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,17 +70,7 @@ flowchart LR
 
 工作流标识 `EditMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Edit Mask   Mixlab"]
-    A["image · IMAGE"] -->|必填| N
-    B["image_update · IMAGE_FILE"] -->|可选| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Edit Mask ♾️Mixlab · 接线图](art/node-054.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -123,15 +87,7 @@ flowchart LR
 
 工作流标识 `FaceToMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Face To Mask   Mixlab"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Face To Mask ♾️Mixlab · 接线图](art/node-055.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -144,15 +100,7 @@ flowchart LR
 
 工作流标识 `FeatheredMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Feathered Mask   Mixlab"]
-    A["mask · MASK<br/>start_offset · INT<br/>feathering_weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Feathered Mask ♾️Mixlab · 接线图](art/node-056.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,15 +115,7 @@ flowchart LR
 
 工作流标识 `MaskListMerge_`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["MaskList to Mask   Mixlab"]
-    A["masks · MASK"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MaskList to Mask ♾️Mixlab · 接线图](art/node-057.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +128,7 @@ flowchart LR
 
 工作流标识 `OutlineMask`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Outline Mask   Mixlab"]
-    A["mask · MASK<br/>outline_width · INT<br/>tapered_corners · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Outline Mask ♾️Mixlab · 接线图](art/node-058.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -211,15 +143,7 @@ flowchart LR
 
 工作流标识 `PreviewMask_`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Preview Mask   Mixlab"]
-    A["mask · MASK"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Preview Mask ♾️Mixlab · 接线图](art/node-059.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -233,15 +157,7 @@ flowchart LR
 
 工作流标识 `RembgNode_Mix`　·　菜单 `♾️Mixlab/Mask`
 
-```mermaid
-flowchart LR
-    N["Remove Background   Mixlab"]
-    A["image · IMAGE<br/>model_name · COMBO"] -->|必填| N
-    N -->|输出| Z["masks · MASK<br/>images · IMAGE<br/>RGBAs · RGBA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Remove Background ♾️Mixlab · 接线图](art/node-060.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-02.md)　·　[下一页](ports-04.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `ImageBatchToList_`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Image Batch To List   Mixlab"]
-    A["image_batch · IMAGE"] -->|必填| N
-    N -->|输出| Z["image_list · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Batch To List ♾️Mixlab · 接线图](art/node-021.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,15 +34,7 @@ flowchart LR
 
 工作流标识 `ImageListToBatch_`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Image List To Batch   Mixlab"]
-    A["images · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image List To Batch ♾️Mixlab · 接线图](art/node-022.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -63,15 +47,7 @@ flowchart LR
 
 工作流标识 `ImageCropByAlpha`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["ImageCropByAlpha   Mixlab"]
-    A["image · IMAGE<br/>RGBA"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>AREA_MASK · MASK<br/>x · INT<br/>另有 3 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ImageCropByAlpha ♾️Mixlab · 接线图](art/node-023.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,15 +67,7 @@ flowchart LR
 
 工作流标识 `LaMaInpainting`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["LaMaInpainting   Mixlab"]
-    A["image · IMAGE<br/>mask · MASK"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LaMaInpainting ♾️Mixlab · 接线图](art/node-024.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -113,17 +81,7 @@ flowchart LR
 
 工作流标识 `LoadImagesFromPath`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Load Images From Path   Mixlab"]
-    A["file_path · STRING"] -->|必填| N
-    B["white_bg · COMBO<br/>sort_by · COMBO<br/>index_variable · INT<br/>watcher · COMBO<br/>另有 3 项"] -->|可选| N
-    N -->|输出| Z["image list · IMAGE<br/>MASK<br/>prompt_for_FloatingVideo · STRING<br/>filepaths · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images From Path ♾️Mixlab · 接线图](art/node-025.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -146,17 +104,7 @@ flowchart LR
 
 工作流标识 `LoadImagesFromURL`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Load Images From URL   Mixlab"]
-    A["url · STRING"] -->|必填| N
-    B["seed · *"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images From URL ♾️Mixlab · 接线图](art/node-026.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -171,15 +119,7 @@ flowchart LR
 
 工作流标识 `LoadImagesToBatch`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Load Images(base64)   Mixlab"]
-    A["images · IMAGEBASE64"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Images(base64) ♾️Mixlab · 接线图](art/node-027.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -192,15 +132,7 @@ flowchart LR
 
 工作流标识 `MiniCPM_VQA_Simple`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["MiniCPM VQA Simple"]
-    A["images · IMAGE<br/>text · STRING<br/>seed · INT<br/>extract_keywords · BOOLEAN<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["result · STRING<br/>keywords · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MiniCPM VQA Simple · 接线图](art/node-028.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,15 +151,7 @@ flowchart LR
 
 工作流标识 `MirroredImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["MirroredImage   Mixlab"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MirroredImage ♾️Mixlab · 接线图](art/node-029.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -240,15 +164,7 @@ flowchart LR
 
 工作流标识 `NoiseImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["NoiseImage   Mixlab"]
-    A["width · INT<br/>height · INT<br/>noise_level · INT<br/>color_hex · STRING"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![NoiseImage ♾️Mixlab · 接线图](art/node-030.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

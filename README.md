@@ -1,25 +1,20 @@
-# mixlab nodes
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Mixlab Nodes · 交互绘制遮罩并对照局部合成效果"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/148-mirror-batch.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 把交互式遮罩编辑、图像合成、深度查看和音频分析放进 ComfyUI 工作流。制作预览时可以直接比较两帧，检查局部修改。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/148-mirror-batch.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["载入背景与前景"] --> B["交互绘制遮罩"] --> C["合成局部画面"] --> D["并排比较修改效果"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![载入背景与前景 → 交互绘制遮罩 → 合成局部画面 → 并排比较修改效果](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **0.47.0**　·　**96** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-mixlab-nodes-offline@0.47.0 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-mixlab-nodes-offline@0.47.0 --mode local --no-deps --
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -131,6 +126,10 @@ comfy node install comfyui-mixlab-nodes-offline@0.47.0 --mode local --no-deps --
 | [Luma Dream Machine @fal](docs-cn/ports-10.md#node-94) | `VideoGenLumaDreamMachineNode` | 3 / 2 | `STRING` |
 | [MaskList Replace ♾️Mixlab](docs-cn/ports-10.md#node-95) | `MaskListReplace_` | 5 / 0 | `MASK` |
 | [Runway Gen3 Image-to-Video @fal](docs-cn/ports-10.md#node-96) | `VideoGenRunwayGen3Node` | 5 / 0 | `STRING` |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 

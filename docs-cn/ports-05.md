@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-04.md)　·　[下一页](ports-06.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `IntNumber`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Int Input   Mixlab"]
-    A["number · INT<br/>min_value · INT<br/>max_value · INT<br/>step · INT"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Int Input ♾️Mixlab · 接线图](art/node-041.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `LimitNumber`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["LimitNumber Input   Mixlab"]
-    A["number · *<br/>min_value · INT<br/>max_value · INT"] -->|必填| N
-    N -->|输出| Z["number · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![LimitNumber Input ♾️Mixlab · 接线图](art/node-042.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `P5Input`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["P5 Input   Mixlab for test"]
-    A["frames · IMAGEBASE64"] -->|必填| N
-    N -->|输出| Z["frames · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![P5 Input ♾️Mixlab for test · 接线图](art/node-043.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,15 +67,7 @@ flowchart LR
 
 工作流标识 `TextInput_`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Text Input   Mixlab"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Input ♾️Mixlab · 接线图](art/node-044.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -112,15 +80,7 @@ flowchart LR
 
 工作流标识 `CenterImage`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Center Image   Mixlab"]
-    A["canvas · IMAGE<br/>left · INT<br/>top · INT<br/>right · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["grid · _GRID<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Center Image ♾️Mixlab · 接线图](art/node-045.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -138,17 +98,7 @@ flowchart LR
 
 工作流标识 `CompositeImages_`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Composite Images   Mixlab"]
-    A["foreground · *<br/>mask · MASK<br/>background · IMAGE"] -->|必填| N
-    B["is_multiply_blend · BOOLEAN<br/>position · COMBO<br/>scale · FLOAT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Composite Images ♾️Mixlab · 接线图](art/node-046.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -166,15 +116,7 @@ flowchart LR
 
 工作流标识 `GridDisplayAndSave`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Grid Display And Save   Mixlab"]
-    A["labels · STRING<br/>grids · _GRID<br/>image · IMAGE<br/>filename_prefix · STRING"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Grid Display And Save ♾️Mixlab · 接线图](art/node-047.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -191,17 +133,7 @@ flowchart LR
 
 工作流标识 `GridOutput`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Grid Output   Mixlab"]
-    A["grid · _GRID"] -->|必填| N
-    B["bg_image · IMAGE"] -->|可选| N
-    N -->|输出| Z["x · INT<br/>y · INT<br/>width · INT<br/>height · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Grid Output ♾️Mixlab · 接线图](art/node-048.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -219,17 +151,7 @@ flowchart LR
 
 工作流标识 `MergeLayers`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["Merge Layers   Mixlab"]
-    A["layers · LAYER<br/>images · IMAGE"] -->|必填| N
-    B["is_multiply_blend · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Merge Layers ♾️Mixlab · 接线图](art/node-049.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -245,17 +167,7 @@ flowchart LR
 
 工作流标识 `NewLayer`　·　菜单 `♾️Mixlab/Layer`
 
-```mermaid
-flowchart LR
-    N["New Layer   Mixlab"]
-    A["x · INT<br/>y · INT<br/>width · INT<br/>height · INT<br/>另有 3 项"] -->|必填| N
-    B["mask · MASK<br/>layers · LAYER<br/>canvas · IMAGE"] -->|可选| N
-    N -->|输出| Z["layers · LAYER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![New Layer ♾️Mixlab · 接线图](art/node-050.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

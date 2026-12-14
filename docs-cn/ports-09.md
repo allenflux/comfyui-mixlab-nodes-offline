@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-08.md)　·　[下一页](ports-10.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `TESTNODE_TOKEN`　·　菜单 `♾️Mixlab/Test`
 
-```mermaid
-flowchart LR
-    N["TESTNODE_TOKEN   Mixlab"]
-    A["text · STRING<br/>clip · CLIP"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TESTNODE_TOKEN ♾️Mixlab · 接线图](art/node-081.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,15 +37,7 @@ flowchart LR
 
 工作流标识 `CharacterInText`　·　菜单 `♾️Mixlab/Text`
 
-```mermaid
-flowchart LR
-    N["Character In Text"]
-    A["text · STRING<br/>character · STRING<br/>start_index · INT"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Character In Text · 接线图](art/node-082.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -68,15 +52,7 @@ flowchart LR
 
 工作流标识 `JoinWithDelimiter`　·　菜单 `♾️Mixlab/Text`
 
-```mermaid
-flowchart LR
-    N["JoinWithDelimiter"]
-    A["text_list · *<br/>delimiter · COMBO"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![JoinWithDelimiter · 接线图](art/node-083.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -90,17 +66,7 @@ flowchart LR
 
 工作流标识 `ShowTextForGPT`　·　菜单 `♾️Mixlab/Text`
 
-```mermaid
-flowchart LR
-    N["Show Text   MixlabApp"]
-    A["text · STRING"] -->|必填| N
-    B["output_dir · STRING"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Show Text ♾️MixlabApp · 接线图](art/node-084.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -116,15 +82,7 @@ flowchart LR
 
 工作流标识 `TextSplitByDelimiter`　·　菜单 `♾️Mixlab/Text`
 
-```mermaid
-flowchart LR
-    N["Text Split By Delimiter"]
-    A["text · STRING<br/>delimiter · STRING<br/>start_index · INT<br/>skip_every · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Split By Delimiter · 接线图](art/node-085.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -141,17 +99,7 @@ flowchart LR
 
 工作流标识 `TextToNumber`　·　菜单 `♾️Mixlab/Text`
 
-```mermaid
-flowchart LR
-    N["TextToNumber"]
-    A["text · STRING<br/>random_number · COMBO<br/>max_num · INT"] -->|必填| N
-    B["seed · *"] -->|可选| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextToNumber · 接线图](art/node-086.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,17 +115,7 @@ flowchart LR
 
 工作流标识 `DynamicDelayProcessor`　·　菜单 `♾️Mixlab/Utils`
 
-```mermaid
-flowchart LR
-    N["DynamicDelayByText   Mixlab"]
-    A["delay_seconds · INT"] -->|必填| N
-    B["any_input · *<br/>delay_by_text · STRING<br/>words_per_seconds · FLOAT<br/>replace_output · COMBO<br/>另有 1 项"] -->|可选| N
-    N -->|输出| Z["output · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DynamicDelayByText ♾️Mixlab · 接线图](art/node-087.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -195,17 +133,7 @@ flowchart LR
 
 工作流标识 `SwitchByIndex`　·　菜单 `♾️Mixlab/Utils`
 
-```mermaid
-flowchart LR
-    N["List Switch By Index   Mixlab"]
-    A["index · INT<br/>flat · COMBO"] -->|必填| N
-    B["A · *<br/>B · *"] -->|可选| N
-    N -->|输出| Z["list · *<br/>count · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![List Switch By Index ♾️Mixlab · 接线图](art/node-088.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -222,15 +150,7 @@ flowchart LR
 
 工作流标识 `MultiplicationNode`　·　菜单 `♾️Mixlab/Utils`
 
-```mermaid
-flowchart LR
-    N["Math Operation   Mixlab"]
-    A["numberA · *<br/>multiply_by · FLOAT<br/>add_by · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT<br/>INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Math Operation ♾️Mixlab · 接线图](art/node-089.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -246,17 +166,7 @@ flowchart LR
 
 工作流标识 `ListSplit_`　·　菜单 `♾️Mixlab/Utils`
 
-```mermaid
-flowchart LR
-    N["Split List   Mixlab"]
-    A["chunk_size · INT<br/>transition_size · INT<br/>index · INT"] -->|必填| N
-    B["A · *"] -->|可选| N
-    N -->|输出| Z["B · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Split List ♾️Mixlab · 接线图](art/node-090.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

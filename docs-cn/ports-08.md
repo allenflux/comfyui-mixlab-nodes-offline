@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-07.md)　·　[下一页](ports-09.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `PromptSlide`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["Prompt Slide   Mixlab"]
-    A["prompt_keyword · STRING<br/>weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Prompt Slide ♾️Mixlab · 接线图](art/node-071.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `PromptSimplification`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["PromptSimplification   Mixlab"]
-    A["prompt · STRING<br/>length · INT"] -->|必填| N
-    N -->|输出| Z["prompts · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![PromptSimplification ♾️Mixlab · 接线图](art/node-072.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,17 +51,7 @@ flowchart LR
 
 工作流标识 `RandomPrompt`　·　菜单 `♾️Mixlab/Prompt`
 
-```mermaid
-flowchart LR
-    N["Random Prompt   Mixlab"]
-    A["max_count · INT<br/>mutable_prompt · STRING<br/>immutable_prompt · STRING<br/>random_sample · COMBO"] -->|必填| N
-    B["seed · *"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Random Prompt ♾️Mixlab · 接线图](art/node-073.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,15 +70,7 @@ flowchart LR
 
 工作流标识 `FloatingVideo`　·　菜单 `♾️Mixlab/Screen`
 
-```mermaid
-flowchart LR
-    N["Floating Video   Mixlab"]
-    A["image · IMAGE"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Floating Video ♾️Mixlab · 接线图](art/node-074.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -118,17 +84,7 @@ flowchart LR
 
 工作流标识 `ScreenShare`　·　菜单 `♾️Mixlab/Screen`
 
-```mermaid
-flowchart LR
-    N["Screen Share   Mixlab"]
-    A["image_base64 · CHEESE<br/>refresh_rate · INT"] -->|必填| N
-    B["prompt · PROMPT<br/>slide · SLIDE<br/>seed · SEED"] -->|可选| N
-    N -->|输出| Z["current frame (image) · IMAGE<br/>prompt · STRING<br/>denoise (float) · FLOAT<br/>seed (int) · INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Screen Share ♾️Mixlab · 接线图](art/node-075.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -148,15 +104,7 @@ flowchart LR
 
 工作流标识 `ApplyVisualStylePrompting_`　·　菜单 `♾️Mixlab/Style`
 
-```mermaid
-flowchart LR
-    N["Apply VisualStyle Prompting   Mixlab"]
-    A["reference_image · IMAGE<br/>reference_image_text · STRING<br/>model · MODEL<br/>clip · CLIP<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latents · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply VisualStyle Prompting ♾️Mixlab · 接线图](art/node-076.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -181,15 +129,7 @@ flowchart LR
 
 工作流标识 `StyleAlignedBatchAlign_`　·　菜单 `♾️Mixlab/Style`
 
-```mermaid
-flowchart LR
-    N["StyleAligned Batch Align   Mixlab"]
-    A["model · MODEL<br/>share_norm · COMBO<br/>share_attn · COMBO<br/>scale · FLOAT"] -->|必填| N
-    N -->|输出| Z["MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StyleAligned Batch Align ♾️Mixlab · 接线图](art/node-077.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -205,15 +145,7 @@ flowchart LR
 
 工作流标识 `StyleAlignedReferenceSampler_`　·　菜单 `♾️Mixlab/Style`
 
-```mermaid
-flowchart LR
-    N["StyleAligned Reference Sampler   Mixlab"]
-    A["ref_latents · STEP_LATENTS<br/>reference_image_text · STRING<br/>model · MODEL<br/>clip · CLIP<br/>另有 11 项"] -->|必填| N
-    N -->|输出| Z["output · LATENT<br/>denoised_output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StyleAligned Reference Sampler ♾️Mixlab · 接线图](art/node-078.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -241,15 +173,7 @@ flowchart LR
 
 工作流标识 `StyleAlignedSampleReferenceLatents_`　·　菜单 `♾️Mixlab/Style`
 
-```mermaid
-flowchart LR
-    N["StyleAligned Sample Reference Latents   Mixlab"]
-    A["reference_image · IMAGE<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>model · MODEL<br/>另有 6 项"] -->|必填| N
-    N -->|输出| Z["ref_latents · STEP_LATENTS<br/>noised_output · LATENT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![StyleAligned Sample Reference Latents ♾️Mixlab · 接线图](art/node-079.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -272,15 +196,7 @@ flowchart LR
 
 工作流标识 `TESTNODE_`　·　菜单 `♾️Mixlab/Test`
 
-```mermaid
-flowchart LR
-    N["TESTNODE_   Mixlab"]
-    A["ANY · *"] -->|必填| N
-    N -->|输出| Z["*"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TESTNODE_ ♾️Mixlab · 接线图](art/node-080.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

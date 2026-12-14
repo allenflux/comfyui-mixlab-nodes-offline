@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-03.md)　·　[下一页](ports-05.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `ResizeImageMixlab`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Resize Image   Mixlab"]
-    A["width · INT<br/>height · INT<br/>scale_option · COMBO"] -->|必填| N
-    B["image · IMAGE<br/>average_color · COMBO<br/>fill_color · STRING<br/>mask · MASK"] -->|可选| N
-    N -->|输出| Z["image list · IMAGE<br/>average_image · IMAGE<br/>average_hex · STRING<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Resize Image ♾️Mixlab · 接线图](art/node-031.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -53,15 +43,7 @@ flowchart LR
 
 工作流标识 `SvgImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Svg Image   Mixlab"]
-    A["upload · SVG"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>layers · LAYER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Svg Image ♾️Mixlab · 接线图](art/node-032.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -75,15 +57,7 @@ flowchart LR
 
 工作流标识 `TextImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["Text Image   Mixlab"]
-    A["text · STRING<br/>font · COMBO<br/>font_size · INT<br/>spacing · INT<br/>另有 7 项"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>mask · MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Text Image ♾️Mixlab · 接线图](art/node-033.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -107,17 +81,7 @@ flowchart LR
 
 工作流标识 `SiliconflowTextToImageNode`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["TextToImage Siliconflow   Mixlab"]
-    A["api_key · STRING<br/>prompt · STRING<br/>width · INT<br/>height · INT<br/>另有 2 项"] -->|必填| N
-    B["custom_model_name · STRING"] -->|可选| N
-    N -->|输出| Z["image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TextToImage Siliconflow ♾️Mixlab · 接线图](art/node-034.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -136,17 +100,7 @@ flowchart LR
 
 工作流标识 `TransparentImage`　·　菜单 `♾️Mixlab/Image`
 
-```mermaid
-flowchart LR
-    N["TransparentImage   Mixlab"]
-    A["images · IMAGE<br/>masks · MASK<br/>invert · COMBO<br/>save · COMBO"] -->|必填| N
-    B["filename_prefix · STRING"] -->|可选| N
-    N -->|输出| Z["file_path · STRING<br/>IMAGE<br/>RGBA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![TransparentImage ♾️Mixlab · 接线图](art/node-035.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -167,15 +121,7 @@ flowchart LR
 
 工作流标识 `KeyInput`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["API Key Input   Mixlab"]
-    A["key · KEY"] -->|必填| N
-    N -->|输出| Z["key · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![API Key Input ♾️Mixlab · 接线图](art/node-036.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +134,7 @@ flowchart LR
 
 工作流标识 `FloatSlider`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Float Slider Input   Mixlab"]
-    A["number · FLOAT<br/>min_value · FLOAT<br/>max_value · FLOAT<br/>step · FLOAT"] -->|必填| N
-    N -->|输出| Z["FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Float Slider Input ♾️Mixlab · 接线图](art/node-037.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -212,15 +150,7 @@ flowchart LR
 
 工作流标识 `Font`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Font Input   Mixlab"]
-    A["font · COMBO"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Font Input ♾️Mixlab · 接线图](art/node-038.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -233,17 +163,7 @@ flowchart LR
 
 工作流标识 `GridInput`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Grid Input   Mixlab"]
-    A["grids · STRING<br/>padding · INT"] -->|必填| N
-    B["width · INT<br/>height · INT"] -->|可选| N
-    N -->|输出| Z["grids · _GRID<br/>labels · STRING<br/>image · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Grid Input ♾️Mixlab · 接线图](art/node-039.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -263,15 +183,7 @@ flowchart LR
 
 工作流标识 `ImagesPrompt_`　·　菜单 `♾️Mixlab/Input`
 
-```mermaid
-flowchart LR
-    N["Images Input   Mixlab"]
-    A["image_base64 · STRING<br/>text · STRING"] -->|必填| N
-    N -->|输出| Z["image · IMAGE<br/>text · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Images Input ♾️Mixlab · 接线图](art/node-040.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

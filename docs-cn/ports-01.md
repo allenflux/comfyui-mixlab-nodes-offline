@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,17 +21,7 @@
 
 工作流标识 `AppInfo`　·　菜单 `♾️Mixlab`
 
-```mermaid
-flowchart LR
-    N["App Info   Mixlab"]
-    A["name · STRING<br/>input_ids · STRING<br/>output_ids · STRING"] -->|必填| N
-    B["image · IMAGE<br/>description · STRING<br/>version · INT<br/>share_prefix · STRING<br/>另有 4 项"] -->|可选| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![App Info ♾️Mixlab · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -55,17 +45,7 @@ flowchart LR
 
 工作流标识 `3DImage`　·　菜单 `♾️Mixlab/3D`
 
-```mermaid
-flowchart LR
-    N["3DImage   Mixlab"]
-    A["upload · THREED"] -->|必填| N
-    B["material · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE<br/>MASK<br/>BG_IMAGE · IMAGE<br/>MATERIAL · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![3DImage ♾️Mixlab · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -84,17 +64,7 @@ flowchart LR
 
 工作流标识 `DepthViewer`　·　菜单 `♾️Mixlab/3D`
 
-```mermaid
-flowchart LR
-    N["Depth Viewer   Mixlab"]
-    A["image · IMAGE<br/>depth_map · IMAGE"] -->|必填| N
-    B["frames · IMAGEBASE64"] -->|可选| N
-    N -->|输出| Z["frames · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Depth Viewer ♾️Mixlab · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -111,15 +81,7 @@ flowchart LR
 
 工作流标识 `AnalyzeAudio`　·　菜单 `♾️Mixlab/Audio`
 
-```mermaid
-flowchart LR
-    N["Analyze Audio   Mixlab"]
-    A["json · *"] -->|必填| N
-    N -->|输出| Z["result · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Analyze Audio ♾️Mixlab · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +94,7 @@ flowchart LR
 
 工作流标识 `AudioPlay`　·　菜单 `♾️Mixlab/Audio`
 
-```mermaid
-flowchart LR
-    N["Preview Audio   Mixlab"]
-    A["audio · AUDIO"] -->|必填| N
-    N --> Z["执行终点"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Preview Audio ♾️Mixlab · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -154,17 +108,7 @@ flowchart LR
 
 工作流标识 `SpeechRecognition`　·　菜单 `♾️Mixlab/Audio`
 
-```mermaid
-flowchart LR
-    N["SpeechRecognition   Mixlab"]
-    A["upload · AUDIOINPUTMIX"] -->|必填| N
-    B["start_by · INT"] -->|可选| N
-    N -->|输出| Z["prompt · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SpeechRecognition ♾️Mixlab · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -178,15 +122,7 @@ flowchart LR
 
 工作流标识 `SpeechSynthesis`　·　菜单 `♾️Mixlab/Audio`
 
-```mermaid
-flowchart LR
-    N["SpeechSynthesis   Mixlab"]
-    A["text · STRING"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SpeechSynthesis ♾️Mixlab · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -201,15 +137,7 @@ flowchart LR
 
 工作流标识 `Color`　·　菜单 `♾️Mixlab/Color`
 
-```mermaid
-flowchart LR
-    N["Color Input   MixlabApp"]
-    A["color · TCOLOR"] -->|必填| N
-    N -->|输出| Z["hex · STRING<br/>r · INT<br/>g · INT<br/>b · INT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Color Input ♾️MixlabApp · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -226,15 +154,7 @@ flowchart LR
 
 工作流标识 `ImageColorTransfer`　·　菜单 `♾️Mixlab/Color`
 
-```mermaid
-flowchart LR
-    N["Image Color Transfer   Mixlab"]
-    A["source · IMAGE<br/>target · IMAGE<br/>weight · FLOAT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Color Transfer ♾️Mixlab · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -249,15 +169,7 @@ flowchart LR
 
 工作流标识 `CkptNames_`　·　菜单 `♾️Mixlab/Experiment`
 
-```mermaid
-flowchart LR
-    N["CreateCkptNames   Mixlab"]
-    A["ckpt_names · STRING"] -->|必填| N
-    N -->|输出| Z["ckpt_names · *"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CreateCkptNames ♾️Mixlab · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

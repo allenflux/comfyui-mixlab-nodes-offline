@@ -1,4 +1,4 @@
-# comfyui-mixlab-nodes · 接线图册
+# Mixlab Nodes · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-09.md)
 
@@ -17,17 +17,7 @@
 
 工作流标识 `IncrementingListNode_`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["Create Incrementing Number List   Mixlab"]
-    A["min_value · FLOAT<br/>max_value · FLOAT<br/>step · FLOAT<br/>count · INT"] -->|必填| N
-    B["seed · INT"] -->|可选| N
-    N -->|输出| Z["int_list · INT<br/>float_list · FLOAT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Create Incrementing Number List ♾️Mixlab · 接线图](art/node-091.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -45,17 +35,7 @@ flowchart LR
 
 工作流标识 `VideoGenKlingNode`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["Kling Video Generation  fal"]
-    A["prompt · STRING<br/>duration · COMBO<br/>aspect_ratio · COMBO<br/>mode · COMBO<br/>另有 1 项"] -->|必填| N
-    B["image · IMAGE"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Kling Video Generation @fal · 接线图](art/node-092.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,15 +53,7 @@ flowchart LR
 
 工作流标识 `LoadVideoFromURL`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["Load Video from URL"]
-    A["url · STRING<br/>force_rate · INT<br/>force_size · COMBO<br/>custom_width · INT<br/>另有 4 项"] -->|必填| N
-    N -->|输出| Z["frames · IMAGE<br/>frame_count · INT<br/>video_info · VHS_VIDEOINFO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Load Video from URL · 接线图](art/node-093.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -103,17 +75,7 @@ flowchart LR
 
 工作流标识 `VideoGenLumaDreamMachineNode`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["Luma Dream Machine  fal"]
-    A["prompt · STRING<br/>aspect_ratio · COMBO<br/>fal_key · STRING"] -->|必填| N
-    B["image · IMAGE<br/>loop · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Luma Dream Machine @fal · 接线图](art/node-094.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -130,15 +92,7 @@ flowchart LR
 
 工作流标识 `MaskListReplace_`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["MaskList Replace   Mixlab"]
-    A["masks · MASK<br/>mask_replace · MASK<br/>start_index · INT<br/>end_index · INT<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MaskList Replace ♾️Mixlab · 接线图](art/node-095.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +109,7 @@ flowchart LR
 
 工作流标识 `VideoGenRunwayGen3Node`　·　菜单 `♾️Mixlab/Video`
 
-```mermaid
-flowchart LR
-    N["Runway Gen3 Image-to-Video  fal"]
-    A["prompt · STRING<br/>image · IMAGE<br/>duration · COMBO<br/>aspect_ratio · COMBO<br/>另有 1 项"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Runway Gen3 Image-to-Video @fal · 接线图](art/node-096.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
